@@ -231,7 +231,7 @@ switch char(id)
     case '02'
         x=1:7;varName='Pmax_un';xlab='Maximum unlicensed transmit power (W)';tag='02_Unlicensed_Power';
     case '03'
-        x=0.5:1:6.5;varName='P_PBS';xlab='PBS transmit power (W)';tag='03_PBS_Power';
+    x=1:1:7;varName='P_PBS';xlab='PBS transmit power (W)';tag='03_PBS_Power';
     case '04'
         x=-110:10:-50;varName='GammaUn_dBm';xlab='Unlicensed interference leakage tolerance (dBm)';tag='04_Unlicensed_Leakage';
     case '05'
