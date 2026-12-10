@@ -1,4 +1,4 @@
-# Interference-Aware Joint Resource Optimization for Multi-Cognitive UAV Spectrum Sharing Networks
+# Interference-Aware Joint Resource Optimization for Multi Cognitive UAV Spectrum Sharing Networks
 
 This repository provides the MATLAB implementation of the proposed interference-aware power reallocation (IAPR) scheme for multi-cognitive unmanned aerial vehicle (C-UAV) spectrum sharing networks operating over licensed and unlicensed bands.
 
@@ -49,44 +49,62 @@ Multi-CUAV-Spectrum-Sharing/
 ├── run_all_IAPR_figures.m
 ├── selftest_IAPR.m
 ├── README.md
-└── VALIDATION.md
+├── VALIDATION.md
+└── .gitignore
 ```
 
 ## Running the Simulations
 
 Download or clone the repository and set the MATLAB current folder to the project root.
 
-Initialize the MATLAB environment:
+### MATLAB Initialization
 
 ```matlab
 clear functions;
 addpath(genpath(pwd));
 ```
 
-Run the self-test:
+### Self-Test
 
 ```matlab
 selftest_IAPR
 ```
 
-Perform a preliminary simulation:
+### Preliminary Test
 
 ```matlab
 run_fig01_number_wus('smoke')
 ```
 
-Run a complete simulation with 20 Monte Carlo realizations and 10 independent network deployments:
+### Full Simulation
+
+Run a full simulation with 200 Monte Carlo realizations and 10 independent network deployments:
 
 ```matlab
 cfg = struct();
-cfg.MC = 20;
+cfg.MC = 200;
 cfg.NDrops = 10;
 cfg.resume = false;
 
 run_fig01_number_wus(cfg)
 ```
 
-To resume an interrupted simulation with identical numerical settings:
+### Faster Simulation
+
+For preliminary performance evaluation with reduced computational time, use 5 Monte Carlo realizations and 1 network deployment:
+
+```matlab
+cfg = struct();
+cfg.MC = 5;
+cfg.NDrops = 1;
+cfg.resume = false;
+
+run_fig01_number_wus(cfg)
+```
+
+### Resume an Interrupted Simulation
+
+To resume an interrupted simulation, retain the numerical settings of the original simulation and enable the resume option:
 
 ```matlab
 cfg.resume = true;
@@ -94,27 +112,38 @@ cfg.resume = true;
 run_fig01_number_wus(cfg)
 ```
 
+### Run All Simulation Studies
+
 To execute all nine simulation studies:
 
 ```matlab
+cfg = struct();
+cfg.MC = 200;
+cfg.NDrops = 10;
+cfg.resume = false;
+
 run_all_IAPR_figures(cfg)
 ```
 
+The full simulation configuration may require substantial computational time.
+
 ## Simulation Studies
 
-| MATLAB simulation script | Simulation study |
+| MATLAB Simulation Script | Simulation Study |
 |---|---|
-| `run_fig01_number_wus.m` | Number of WUs |
-| `run_fig02_unlicensed_power.m` | Maximum unlicensed-band transmit power |
-| `run_fig03_pbs_power.m` | PBS transmit power |
-| `run_fig04_unlicensed_leakage.m` | Unlicensed-band interference leakage tolerance |
-| `run_fig05_flight_time.m` | C-UAV flight time |
-| `run_fig06_number_uavs.m` | Number of C-UAVs |
-| `run_fig07_ao_convergence.m` | AO convergence |
-| `run_fig09_imperfect_csi.m` | Imperfect channel state information |
-| `run_fig11_uav_altitude.m` | C-UAV altitude |
+| `run_fig01_number_wus.m` | Impact of the number of WUs |
+| `run_fig02_unlicensed_power.m` | Impact of maximum unlicensed-band transmit power |
+| `run_fig03_pbs_power.m` | Impact of PBS transmit power |
+| `run_fig04_unlicensed_leakage.m` | Impact of unlicensed-band interference leakage tolerance |
+| `run_fig05_flight_time.m` | Impact of C-UAV flight time |
+| `run_fig06_number_uavs.m` | Impact of the number of C-UAVs |
+| `run_fig07_ao_convergence.m` | Convergence of the proposed AO-based algorithm |
+| `run_fig09_imperfect_csi.m` | Impact of imperfect channel state information |
+| `run_fig11_uav_altitude.m` | Impact of C-UAV altitude |
 
 Default system parameters are specified in `functions/iapr_defaults.m`.
+
+The AO convergence study uses a dedicated trajectory optimization procedure, with one trajectory optimization run per independent network deployment.
 
 ## Simulation Results and Reproducibility
 
