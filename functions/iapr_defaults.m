@@ -24,7 +24,7 @@ cfg.fd_eps=1;cfg.Nsamp_traj=5;
 cfg.trajSeedBase=77777;cfg.dropSeedBase=9000;
 cfg.w_b=[cfg.area/2 cfg.area/2];
 cfg.w_wifi=[cfg.area/2 cfg.area/2+200];
-cfg.MC=20;cfg.NDrops=10;
+cfg.MC=200;cfg.NDrops=10;
 cfg.csi_psi=0;
 cfg.resume=true;
 cfg.smoke=false;
