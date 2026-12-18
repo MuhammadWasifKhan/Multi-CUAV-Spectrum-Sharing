@@ -85,9 +85,7 @@ Results, checkpoints, and plots are stored under `results/IAPR_CASE_GUIDED_MRT`.
 | run_fig05_flight_time | 200:50:500 s |
 | run_fig06_number_uavs | U=2:8 |
 | run_fig07_ao_convergence | 0:25 iterations |
-| run_fig08_trajectories | U=3, one drop |
 | run_fig09_imperfect_csi | 0:0.1:0.5 |
-| run_fig10_number_pus | J=2:8 |
 | run_fig11_uav_altitude | 50:50:300 m |
 
 The trajectory visualization and primary-user-count sweep are included as supplementary experiments.
