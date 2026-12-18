@@ -1,0 +1,8 @@
+# MATLAB autosave/temp
+*.asv
+*.autosave
+*.m~
+*.slxc
+*.mex*
+# Keep raw simulation results by choice: checkpoints are large and are excluded
+results/*_CHECKPOINT.mat
