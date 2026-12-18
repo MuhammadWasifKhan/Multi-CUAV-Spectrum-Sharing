@@ -1,6 +1,6 @@
 function Results=run_fig11_uav_altitude(varargin)
 % Figure 11: C-UAV altitude vs. average secondary sum rate (Mbps).
-% H = 60:20:200 m, one FIXED, COMMON altitude for all UAVs per run.
+% H = 50:50:300 m, one FIXED, COMMON altitude for all UAVs per run.
 % The seven-block IAPR solver in functions/iapr_core.m is unchanged.
 %
 % Smoke: run_fig11_uav_altitude('smoke')
