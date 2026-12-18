@@ -1611,7 +1611,7 @@ stats.finalRate=rateFn(tx);
 end
 
 function [p,stats]=iapr_pair_reuse_optimizer(mdl,offending,maxIter)
-% V5: four cases determine directions; no direction permutations or CVX
+% Four cases determine directions; no direction permutations or CVX
 % calls inside the pair enumeration. Compatible disjoint user pairs are
 % selected by a deterministic numeric score, then solved JOINTLY.
 S=mdl.S;K=mdl.K;raw=mdl.p0(:);offending=logical(offending(:));
@@ -2278,5 +2278,5 @@ bad=mdl;bad.Leak=diag([5;10;10;5]);
 [p2,st2]=iapr_pair_reuse_optimizer(bad,true(4,1),4);
 assert(st2.powerScaSolves<=5);
 assert(iapr_reuse_feasible(bad,p2) && st2.transferCount==0 && st2.discardedPower_W>0);
-fprintf('V5.1 constructed case rules, reciprocal reuse, analytic reference and fallback tests passed.\n');
+fprintf('IAPR constructed case rules, reciprocal reuse, analytic reference and fallback tests passed.\n');
 end

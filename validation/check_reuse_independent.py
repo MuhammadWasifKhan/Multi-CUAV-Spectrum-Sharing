@@ -1,4 +1,4 @@
-"""Independent constructed LP tests of the V5 direction rules; not MATLAB or wireless simulation."""
+"""Independent constructed LP tests of the IAPR direction rules; not MATLAB or wireless simulation."""
 import numpy as np
 from scipy.optimize import linprog
 from itertools import product, combinations

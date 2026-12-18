@@ -2,7 +2,7 @@ function cfg=iapr_defaults()
 % FINAL IAPR: seven-block AO settings, common across ALL paper figures.
 % Keep user-confirmed values; alter study variable only inside the driver.
 cfg=struct();
-cfg.version='IAPR_FINAL7B_V51_CASE_GUIDED_MRT';
+cfg.version='IAPR_CASE_GUIDED_MRT';
 cfg.area=1000;cfg.H=100;cfg.U=3;cfg.K=6;cfg.J=6;cfg.M=6;cfg.Nt=8;
 cfg.Bsc_lic=180e3;cfg.Bsc_un=180e3;cfg.N0_dBmHz=-169;
 cfg.Pmax_lic=0.50;cfg.Pmax_un=0.50;

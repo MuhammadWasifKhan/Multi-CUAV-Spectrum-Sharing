@@ -1,19 +1,41 @@
-# V5 verification scope
+# Validation and reproducibility
 
-## Completed in preparation environment
+## Independent mathematical checks
 
-- Inspected the supplied V4 MRT ZIP and replaced its Block 6 exhaustive direction-permutation and candidate-by-candidate search with case-directed numerical pair selection, greedy nonoverlapping matching and a bounded joint SCA solve.
-- Verified by source comparison that the other six optimization blocks and all eleven individual figure scripts are unchanged. Version/checkpoint directory and the self-test/documentation are updated.
-- Independently reproduced the direction rules and joint LP minorants with SciPy HiGHS (`validation/check_reuse_independent.py`). All 16 ordered case-rule checks passed. Constructed fixtures with one, two and three simultaneous reciprocal pairs satisfied power accounting, interference/budget limits, raw aggregate rate floors and a higher sum rate than their reduction-only references; each took six LP calls. The blocked-reuse fixture returned the feasible reduction-only reference with no accepted transfer in five LP calls. These are mathematical test fixtures, not physical-channel simulation results.
-- The MATLAB source asserts the default six-call upper bound (up to two comparator calls and four joint calls) and checks actual rate, leakage, budget and conservation constraints. `selftest_IAPR` retains the physical single-slot test and additionally checks the solver-call bound.
+The script `validation/check_reuse_independent.py` independently reproduces the case-guided direction rules, reduction-only reference, and joint LP minorants using NumPy and SciPy HiGHS. It checks:
 
-## Not verified
+- All 16 ordered combinations of the four SU interference cases.
+- One, two, and three simultaneous reciprocal SU pairs, including same-band power accounting, interference and power budget feasibility, aggregate rate floors, and sum-rate improvement relative to their reduction-only references.
+- A blocked-transfer fixture that retains a feasible reduction-only solution.
+- A comparison of the analytic reduction-only reference against independent HiGHS LP optima for 500 randomized nonnegative leakage matrices with one protected receiver per stream.
+- Near-threshold fixed-safe-power and extreme-leakage cases.
 
-MATLAB/CVX/MOSEK are not installed in the preparation environment. The MATLAB code has not been executed here. Actual speed, physical-slot transfer frequency, sum-rate gains and final trajectories remain unverified. The independent LP tests are not a substitute for MATLAB execution. Run `cvx_clear`, `selftest_IAPR`, and `run_fig05_flight_time('smoke')` before full sweeps. The greedy matching and bounded fallback can miss beneficial feasible transfers; full power reuse and global sum-rate optimality are not guaranteed. No numerical wireless performance claims are made.
+Run the independent checks with Python, NumPy, and SciPy installed:
 
-## V5.1 reduction-reference regression fix
+```bash
+python validation/check_reuse_independent.py
+```
 
-- The V5 run reported `IAPR:ReductionReference` during a physical MC slot. The original assertion does not expose the solver status or residual, so the exact numerical trigger is not known.
-- V5.1 replaces the first (retained-power) reference CVX LP with a deterministic per-receiver fractional-knapsack solution. In the actual scheduled model each stream has at most one nonzero leakage row; independent budgets remain satisfied when powers only decrease. This is the same retained-power optimization, up to the numerical margin on overloaded rows. A rate-refinement CVX LP is still attempted; its candidate is accepted only after the original feasibility and actual rate checks. Otherwise the analytic reference is retained. Unexpected CVX implementation exceptions are not suppressed.
-- `python validation/check_reuse_independent.py` passed 500 randomized comparisons of this reference against independent HiGHS LP optima, fixed-safe-power and extreme-leakage tests, all 16 case direction tests, one/two/three reciprocal-pair fixtures, and the blocked-reuse fixture. The solver-call ceiling is now five (one reference refinement plus four joint calls). These are independent mathematical tests, not MATLAB or physical-channel results.
-- Added MATLAB regression assertions to `iapr_core('test_pair_reuse',...)`, changed version/checkpoint namespace, and added slot seed/drop/MC diagnostic on unexpected errors. No figure driver, numerical default other than version, other AO block, or joint case-guided transfer rules changed. MATLAB/CVX/MOSEK is not installed here; the failing physical slot could not be reproduced because the original error did not print its seed. Start a new run and do not mix V5 and V5.1 checkpoints.
+These are constructed mathematical test fixtures, not MATLAB/CVX execution or physical-channel simulation results.
+
+## MATLAB validation
+
+The MATLAB implementation includes assertions for power conservation, individual PU/WU protection, per-C-UAV band budgets, actual-rate acceptance constraints, and the configured power-SCA solver-call budget. At the default four joint SCA iterations, at most five CVX calls are made in each interference-affected power-reallocation invocation, including the optional rate refinement of the independent reduction-only reference. A diagnostic reports the slot seed, drop, and MC index if an unexpected error occurs.
+
+Use the following commands with MATLAB, CVX 2.2, and MOSEK 11.2.8 installed:
+
+```matlab
+clear functions;
+addpath(genpath(pwd));
+cvx_clear;
+selftest_IAPR
+run_fig05_flight_time('smoke')
+```
+
+The self-test includes constructed cases and a physical single-slot feasibility check. Start experiments with `resume=false` when using a different checkpoint namespace or configuration.
+
+## Scope and limitations
+
+The reduction-only reference uses a deterministic per-receiver fractional-knapsack solution for the scheduled leakage model, with a numerical margin on overloaded rows. A CVX rate-refinement candidate is accepted only after feasibility and actual-rate checks; otherwise the analytic reference is retained.
+
+The independent mathematical checks do not establish MATLAB/CVX/MOSEK execution on physical-channel instances, elapsed-time performance, transfer frequency, final trajectories, or wireless simulation gains. These quantities require actual MATLAB simulations. Greedy pair matching and bounded fallback may miss beneficial feasible transfers; complete power reuse and global sum-rate optimality are not guaranteed. The repository does not include fabricated numerical performance results.

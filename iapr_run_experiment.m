@@ -36,7 +36,7 @@ if cfg.smoke && ~ismember(studyType,{'convergence','trajectory'})
 end
 if strcmp(studyType,'convergence'),x=0:cfg.AO_traj_iter;end
 if strcmp(studyType,'trajectory'),x=1;end
-resDir=fullfile(root,'results','V51_CASE_GUIDED_MRT');
+resDir=fullfile(root,'results','IAPR_CASE_GUIDED_MRT');
 if exist(resDir,'dir')~=7,mkdir(resDir);end
 nX=numel(x); ND=cfg.NDrops;
 if strcmp(studyType,'trajectory'),ND=1;end
@@ -45,8 +45,8 @@ Opp=nan(ND,nX);Reallocated=nan(ND,nX);Accepted=nan(ND,nX);
 Transfers=nan(ND,nX); DonorLoss=nan(ND,nX); Recovered=nan(ND,nX);
 Discarded=nan(ND,nX); ReferenceDiscarded=nan(ND,nX); Gain=nan(ND,nX); Mutual=nan(ND,nX);
 traceRates=nan(ND,numel(x)); savedQ=[]; savedScene=[];
-if cfg.smoke,checkpointSuffix='_V51_CASE_GUIDED_MRT_SMOKE_CHECKPOINT.mat';
-else,checkpointSuffix='_V51_CASE_GUIDED_MRT_CHECKPOINT.mat';end
+if cfg.smoke,checkpointSuffix='_IAPR_CASE_GUIDED_MRT_SMOKE_CHECKPOINT.mat';
+else,checkpointSuffix='_IAPR_CASE_GUIDED_MRT_CHECKPOINT.mat';end
 checkpoint=fullfile(resDir,[tag checkpointSuffix]);
 signatureCfg=rmfield(cfg,'resume');
 signature=struct('id',id,'version',cfg.version,'cfg',signatureCfg,'x',x,'ND',ND);

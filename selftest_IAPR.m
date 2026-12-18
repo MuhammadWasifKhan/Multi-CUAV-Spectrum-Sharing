@@ -27,7 +27,7 @@ assert(st.sumRateGainOverReductionMbps>=-1e-7);
 if st.licensedHigh || st.unlicensedHigh
     assert(st.discardedPower_W<=st.reductionOnlyDiscarded_W+1e-7);
 end
-fprintf('V5.1 physical slot self-test passed: rate %.6f Mbps, violation %d.\n',rate/1e6,violation);
+fprintf('IAPR physical slot self-test passed: rate %.6f Mbps, violation %d.\n',rate/1e6,violation);
 fprintf('Eligible case pairs %d | accepted directed transfers %d | mutual pairs %d\n',st.opportunitiesFound,st.transferCount,st.mutualPairCount);
 fprintf('Reused %.9g W | discarded %.9g W | reduction-only discarded %.9g W | rate gain %.6f Mbps\n',...
     st.transferWatts,st.discardedPower_W,st.reductionOnlyDiscarded_W,st.sumRateGainOverReductionMbps);
