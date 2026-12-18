@@ -53,36 +53,44 @@ The self-test checks constructed LP cases, all 16 case combinations and the solv
 run_fig05_flight_time('smoke')
 ```
 
-For a faster but multi-point run and a full run respectively:
+For a quick test and a full simulation, respectively:
 
 ```matlab
-cfg = struct('MC',5,'NDrops',1,'resume',false);
+% Quick test: all sweep points, one MC realization and one drop
+cfg = struct('MC',1,'NDrops',1,'resume',false);
 run_fig05_flight_time(cfg)
 
-% Full experiment example (the default MC is 20)
+% Full simulation
 cfg = struct('MC',200,'NDrops',10,'resume',false);
+run_fig05_flight_time(cfg)
+
+% Resume the same full simulation after interruption:
+% cfg.resume = true;
 % run_fig05_flight_time(cfg)
-% Resume the same run after interruption:
-% cfg.resume=true;
-% run_fig05_flight_time(cfg)
-% All eleven experiments: run_all_IAPR_figures(cfg)
+
+% All eleven experiments:
+% run_all_IAPR_figures(cfg)
 ```
 
-The smoke run evaluates the first x-value and one trajectory AO round with one MC/drop; full sweeps still require repeated trajectory/slot optimization, but pair selection no longer calls CVX. Use `selftest_IAPR` first. The default MC is 20 and can be overridden. Results, checkpoints and plots are stored under `results/IAPR_CASE_GUIDED_MRT`. Use a fresh run (`resume=false`) for a different algorithm, namespace or experiment configuration. Checkpoints are saved per completed drop/x-value, not every slot.
+For ordinary parameter sweeps, smoke mode evaluates only the first sweep point using one MC realization, one drop, and one trajectory AO iteration. The quick test above evaluates all sweep points. The default full-sweep settings are 200 Monte Carlo realizations and 10 drops, and can be overridden through the configuration structure. The convergence experiment uses a maximum of 25 trajectory AO iterations by default and records the initial rate at iteration 0; other experiments retain the default maximum of 5 trajectory AO iterations. The convergence experiment records one AO trace per drop, and the trajectory visualization uses one drop. These two experiments do not run the Monte Carlo slot-evaluation loop used by the ordinary parameter sweeps.
+
+Results, checkpoints, and plots are stored under `results/IAPR_CASE_GUIDED_MRT`. Use a fresh run (`resume=false`) when changing an experiment configuration or sweep. Checkpoints are saved per completed drop/sweep point (or per completed convergence trace), not every slot.
 
 | Driver | Default sweep |
 |---|---|
-| run_fig01_number_wus | M=2:8 |
+| run_fig01_number_wus | M=2:7 |
 | run_fig02_unlicensed_power | 1:7 W |
-| run_fig03_pbs_power | 0.5:1:6.5 W |
+| run_fig03_pbs_power | 1:7 W |
 | run_fig04_unlicensed_leakage | -110:10:-50 dBm |
 | run_fig05_flight_time | 200:50:500 s |
 | run_fig06_number_uavs | U=2:8 |
-| run_fig07_ao_convergence | 0:AO_traj_iter |
+| run_fig07_ao_convergence | 0:25 iterations |
 | run_fig08_trajectories | U=3, one drop |
 | run_fig09_imperfect_csi | 0:0.1:0.5 |
 | run_fig10_number_pus | J=2:8 |
-| run_fig11_uav_altitude | 60:20:200 m |
+| run_fig11_uav_altitude | 50:50:300 m |
+
+The trajectory visualization and primary-user-count sweep are included as supplementary experiments.
 
 ## Diagnostics
 
