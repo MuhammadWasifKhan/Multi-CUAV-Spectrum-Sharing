@@ -1,12 +1,16 @@
 function Results=iapr_run_experiment(id,varargin)
 % Full-paper IAPR simulation driver. Figures are computed, never hardcoded.
-% Usage: iapr_run_experiment('01')  (full MC=20, NDrops=10)
+% Usage: iapr_run_experiment('01')  (full MC=200, NDrops=10)
 %        iapr_run_experiment('01','smoke') (tiny functional trial)
 %        iapr_run_experiment('01',cfgOverrideStruct)
 % For every experiment the seven AO steps are identical in iapr_core.m.
 root=fileparts(mfilename('fullpath'));
 addpath(fullfile(root,'functions'));
 cfg=iapr_defaults();
+if strcmp(char(id),'07')
+    cfg.AO_traj_iter=25;
+end
+
 for z=1:numel(varargin)
     a=varargin{z};
     if ischar(a) || isstring(a)
@@ -72,8 +76,7 @@ if strcmp(varName,'M'),maxM=max(maxM,max(x));end
 fprintf('\n[%s] %s | x=%s | MC=%d | drops=%d | T=%d s\n',...
     id,tag,mat2str(x),cfg.MC,ND,cfg.T_flight);
 if strcmp(studyType,'convergence')
-    % Rate trace of a SINGLE complete AO run per drop. X=0..5 follows the
-    % locked user AO_traj_iter=5, not a fabricated 25-iteration curve.
+    % AO convergence trace for each drop, including the initial rate.
     for drop=1:ND
         if isfinite(R(drop,1)),continue;end
         scene=iapr_make_scene(cfg,drop,maxK,maxJ,maxM);
@@ -249,11 +252,11 @@ function [x,varName,xlab,tag,studyType]=iapr_experiment_spec(id)
 studyType='sweep';
 switch char(id)
     case '01'
-        x=2:8;varName='M';xlab='Number of unlicensed users';tag='01_Number_WUs';
+        x=2:7;varName='M';xlab='Number of unlicensed users';tag='01_Number_WUs';
     case '02'
         x=1:7;varName='Pmax_un';xlab='Maximum unlicensed transmit power (W)';tag='02_Unlicensed_Power';
     case '03'
-        x=0.5:1:6.5;varName='P_PBS';xlab='PBS transmit power (W)';tag='03_PBS_Power';
+        x=1:1:7;varName='P_PBS';xlab='PBS transmit power (W)';tag='03_PBS_Power';
     case '04'
         x=-110:10:-50;varName='GammaUn_dBm';xlab='Unlicensed interference leakage tolerance (dBm)';tag='04_Unlicensed_Leakage';
     case '05'
@@ -261,16 +264,12 @@ switch char(id)
     case '06'
         x=2:8;varName='U';xlab='Number of C-UAVs';tag='06_Number_UAVs';
     case '07'
-        x=0:5;varName='ao';xlab='Trajectory AO iteration';tag='07_AO_Convergence';studyType='convergence';
-    case '08'
-        x=1;varName='traj';xlab='x (m)';tag='08_Trajectories';studyType='trajectory';
+        x=0:25;varName='ao';xlab='Trajectory AO iteration';tag='07_AO_Convergence';studyType='convergence';
     case '09'
         x=0:0.1:0.5;varName='csi_psi';xlab='CSI uncertainty level, \psi';tag='09_Imperfect_CSI';
-    case '10'
-        x=2:8;varName='J';xlab='Number of primary users';tag='10_Number_PUs';
     case '11'
-        x=60:20:200;varName='H';xlab='C-UAV altitude (m)';tag='11_UAV_Altitude';
+        x=50:50:300;varName='H';xlab='C-UAV altitude (m)';tag='11_UAV_Altitude';
     otherwise
-        error('Unknown experiment id %s. Use 01..11.',id);
+        error('Unknown experiment id %s. Use 01, 02, 03, 04, 05, 06, 07, 09, or 11.',id);
 end
 end
